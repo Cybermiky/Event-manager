@@ -25,7 +25,7 @@ export default function EventActions({ eventId }: EventActionProps) {
     try {
       const result = await deleteEvent(eventId);
       if (result.success) {
-        router.push("/dashboard");
+        router.push("/my-events");
       } else {
         alert("Failed to delete event: " + result.error);
       }
@@ -38,12 +38,6 @@ export default function EventActions({ eventId }: EventActionProps) {
   }
   return (
     <div className="flex gap-3">
-      <button
-        className="btn-secondary"
-        onClick={() => router.push(`/events/${eventId}/edit`)}
-      >
-        Edit Event
-      </button>
       <button
         className="btn-danger"
         onClick={handleDelete}

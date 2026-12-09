@@ -26,6 +26,12 @@ export default function Navbar({ session }: { session: AuthSession | null }) {
             {session ? (
               <>
                 <Link
+                  href="/my-events"
+                  className="text-foreground hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                >
+                  My Events
+                </Link>
+                <Link
                   href="/events/create"
                   className="text-foreground hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors"
                 >
@@ -84,6 +90,14 @@ export default function Navbar({ session }: { session: AuthSession | null }) {
               >
                 Events
               </Link>
+              {session && (
+                <Link
+                  href="/my-events"
+                  className="text-foreground hover:text-primary px-3 py-2 rounded-md text-base block font-medium transition-colors"
+                >
+                  My Events
+                </Link>
+              )}
               <Link
                 href="/events/create"
                 className="text-foreground hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors"

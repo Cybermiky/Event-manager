@@ -1,20 +1,27 @@
 "use client";
 
-import { Event } from "@/lib/models";
+import type { Event } from "@/lib/models";
 import { format } from "date-fns";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+type EventListItem = Pick<
+  Event,
+  "id" | "title" | "description" | "date" | "location" | "maxAttendees" | "user"
+>;
+
 interface EventsListProps {
-  events: Event[];
+  events: EventListItem[];
   searchParams: { search?: string; filter?: string };
   isAuthenticated: boolean;
+  searchPath?: string;
 }
 
 export default function EventsList({
   events,
   searchParams,
   isAuthenticated,
+  searchPath = "/events",
 }: EventsListProps) {
   const router = useRouter();
 
@@ -29,7 +36,8 @@ export default function EventsList({
     if (search) params.set("search", search);
     if (filter) params.set("filter", filter);
 
-    router.push(`/events?${params.toString()}`);
+    const query = params.toString();
+    router.push(query ? `${searchPath}?${query}` : searchPath);
   }
 
   return (

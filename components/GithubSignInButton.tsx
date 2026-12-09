@@ -14,7 +14,7 @@ export function GithubSignInButton() {
     try {
       const result = await authClient.signIn.social({
         provider: "github",
-        callbackURL: "/dashboard",
+        callbackURL: "/my-events",
       });
 
       if (result.error) {
