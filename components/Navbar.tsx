@@ -7,6 +7,23 @@ import { useState } from "react";
 
 export default function Navbar({ session }: { session: AuthSession | null }) {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const [logoutError, setLogoutError] = useState<string | null>(null);
+
+  async function handleLogout() {
+    setLogoutError(null);
+
+    try {
+      const result = await logout();
+      if (result?.error) {
+        setLogoutError(result.error);
+      }
+    } catch (error) {
+      setLogoutError(
+        error instanceof Error ? error.message : "Unable to sign out."
+      );
+    }
+  }
+
   return (
     <nav className="bg-slate-800 border-b border-slate-700 shadow-lg">
       <div className="max-w-7xl mx-auto px-4">
@@ -45,11 +62,16 @@ export default function Navbar({ session }: { session: AuthSession | null }) {
                 </span>
                 <div className="flex items-center space-x-2">
                   <button
-                    onClick={logout}
+                    onClick={handleLogout}
                     className="bg-primary text-background px-4 py-2 rounded-md cursor-pointer text-sm font-medium hover:bg-primary/90 transition-colors"
                   >
                     Logout
                   </button>
+                  {logoutError && (
+                    <p role="alert" className="text-sm text-red-300">
+                      {logoutError}
+                    </p>
+                  )}
                 </div>
               </>
             ) : (
@@ -122,11 +144,16 @@ export default function Navbar({ session }: { session: AuthSession | null }) {
                 {session ? (
                   <div className="flex items-center space-x-2">
                     <button
-                      onClick={logout}
+                    onClick={handleLogout}
                       className="bg-primary text-background px-4 py-2 rounded-md cursor-pointer text-sm font-medium hover:bg-primary/90 transition-colors"
                     >
                       Logout
                     </button>
+                    {logoutError && (
+                    <p role="alert" className="text-sm text-red-300">
+                      {logoutError}
+                    </p>
+                    )}
                   </div>
                 ) : (
                   <Link

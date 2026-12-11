@@ -7,7 +7,7 @@ export async function logout() {
   const { error } = await auth.signOut();
 
   if (error) {
-    throw new Error(`Failed to sign out: ${error.message}`);
+    return { error: `Failed to sign out: ${error.message}` };
   }
 
   redirect("/login");

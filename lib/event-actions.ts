@@ -25,12 +25,12 @@ export async function createEvent(_: any, formData: FormData) {
     }
 
     const rawData = {
-      title: formData.get("title"),
-      description: formData.get("description"),
-      date: formData.get("date"),
-      location: formData.get("location"),
-      maxAttendees: formData.get("maxAttendees"),
-      isPublic: formData.get("isPublic"),
+      title: formData.get("title") ?? "",
+      description: formData.get("description") ?? "",
+      date: formData.get("date") ?? "",
+      location: formData.get("location") ?? "",
+      maxAttendees: formData.get("maxAttendees") ?? "",
+      isPublic: formData.get("isPublic") ?? undefined,
     };
 
     const validatedData = eventSchema.parse(rawData);
