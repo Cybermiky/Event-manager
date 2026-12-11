@@ -12,7 +12,6 @@ const eventSchema = z.object({
   date: z.string().min(1, "Date is required"),
   location: z.string().min(1, "Location is required"),
   maxAttendees: z.string().optional(),
-  isPublic: z.string().optional(),
 });
 
 // eslint-disable-next-line
@@ -30,7 +29,6 @@ export async function createEvent(_: any, formData: FormData) {
       date: formData.get("date") ?? "",
       location: formData.get("location") ?? "",
       maxAttendees: formData.get("maxAttendees") ?? "",
-      isPublic: formData.get("isPublic") ?? undefined,
     };
 
     const validatedData = eventSchema.parse(rawData);
@@ -44,7 +42,7 @@ export async function createEvent(_: any, formData: FormData) {
         maxAttendees: validatedData.maxAttendees
           ? Number(validatedData.maxAttendees)
           : null,
-        isPublic: validatedData.isPublic === "on",
+        isPublic: true,
         userId: session.user.id,
       },
     });
