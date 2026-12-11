@@ -16,6 +16,7 @@ export default async function MyEventsPage({
     redirect("/login");
   }
 
+  const displayName = session.user.name || session.user.email;
   const params = await searchParams;
   const where: Prisma.EventWhereInput = { userId: session.user.id };
 
@@ -44,7 +45,9 @@ export default async function MyEventsPage({
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-3xl font-bold text-foreground">My Events</h1>
-          <p className="text-muted mt-2">Events you&apos;ve created</p>
+          <p className="text-muted mt-2">
+            Events you&apos;ve created, {displayName}
+          </p>
         </div>
         <Link href="/events/create" className="btn-primary">
           Create Event

@@ -37,6 +37,12 @@ export default function Navbar({ session }: { session: AuthSession | null }) {
                 >
                   Create Event
                 </Link>
+                <span className="text-sm text-muted">
+                  Signed in as{" "}
+                  <span className="font-medium text-foreground">
+                    {session.user.name || session.user.email}
+                  </span>
+                </span>
                 <div className="flex items-center space-x-2">
                   <button
                     onClick={logout}
@@ -91,12 +97,20 @@ export default function Navbar({ session }: { session: AuthSession | null }) {
                 Events
               </Link>
               {session && (
-                <Link
-                  href="/my-events"
-                  className="text-foreground hover:text-primary px-3 py-2 rounded-md text-base block font-medium transition-colors"
-                >
-                  My Events
-                </Link>
+                <>
+                  <Link
+                    href="/my-events"
+                    className="text-foreground hover:text-primary px-3 py-2 rounded-md text-base block font-medium transition-colors"
+                  >
+                    My Events
+                  </Link>
+                  <p className="px-3 py-2 text-sm text-muted">
+                    Signed in as{" "}
+                    <span className="font-medium text-foreground">
+                      {session.user.name || session.user.email}
+                    </span>
+                  </p>
+                </>
               )}
               <Link
                 href="/events/create"
